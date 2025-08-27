@@ -1,0 +1,8 @@
+# config/boards/shields/draculad/shield.yaml
+name: DracuLad
+type: shield
+url: https://github.com/zmkfirmware/zmk
+description: Split DracuLad shield (left/right variants)
+variants:
+  - left
+  - right
