@@ -5,9 +5,8 @@
 
     /* Aliases para compatibilidade do keymap em ambos os lados */
     aliases {
-        encoder_left = &encoder_left;
-        encoder_right = &encoder_left;     /* alias: no left, right aponta pro left */
-        encoder_right_2 = &encoder_left;   /* alias opcional, se o keymap listar */
+        encoder_left = &enc_l;   /* troque pelo label real do seu encoder esquerdo */
+        encoder_right = &enc_r;  /* troque pelo label real do seu encoder direito */
     };
 };
 
