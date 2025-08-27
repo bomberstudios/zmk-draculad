@@ -41,6 +41,27 @@
             quick-tap-ms = <200>;
             bindings = <&kp>, <&kp>;
         };
+    enc_l: behavior_sensor_rotate_key_press {
+            compatible = "zmk,behavior-sensor-rotate-key-press";
+            label = "ENC_L_KP";
+            sensor = <&encoder_left>;
+            bindings = <&kp C_VOL_UP>, <&kp C_VOL_DOWN>; /* CW, CCW */
+        };
+
+        enc_r: behavior_sensor_rotate_key_press {
+            compatible = "zmk,behavior-sensor-rotate-key-press";
+            label = "ENC_R_KP";
+            sensor = <&encoder_right>;
+            bindings = <&kp PG_UP>, <&kp PG_DN>;
+        };
+
+        /* exemplo do segundo encoder à direita */
+        enc_r2: behavior_sensor_rotate_key_press {
+            compatible = "zmk,behavior-sensor-rotate-key-press";
+            label = "ENC_R2_KP";
+            sensor = <&encoder_right_2>;
+            bindings = <&kp C_TAB>, <&kp LS(C_TAB)>;
+        };
     };
 
     macros {
