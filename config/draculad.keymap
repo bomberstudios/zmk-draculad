@@ -44,13 +44,14 @@
         enc_r_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R_KP";
-            bindings = <&kp PG_UP>, <&kp PG_DN>;
+            bindings = <&kp UP>, <&kp DOWN>;
         };
 
+        /* Se você tiver um 2º encoder no lado direito, pode usar este */
         enc_r2_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R2_KP";
-            bindings = <&kp C_TAB>, <&kp LS(C_TAB)>;
+            bindings = <&kp TAB>, <&kp LS(TAB)>;
         };
     };
 
@@ -153,7 +154,7 @@
                 &kp NUMBER_5  &mo 2  &qt LSHIFT SPACE               &kp SPACE &sl 1 &kp NUMBER_6
             >;
 
-            /* funciona para os dois halves graças aos aliases nos overlays */
+            /* graças aos aliases nos overlays, isso compila nos dois halves */
             sensors = <&encoder_left>, <&encoder_right>;
             sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
@@ -235,5 +236,6 @@
         };
     };
 };
+
 
 
