@@ -4,7 +4,7 @@
     };
 };
 
-/* OLED em I2C0 (troque para &i2c1 se o seu hardware usar I2C1) */
+/* OLED em I2C0 (troque para &i2c1 se seu hardware usar I2C1) */
 &i2c0 {
     status = "okay";
 
@@ -16,21 +16,21 @@
         segment-offset = <0>;
         page-offset = <0>;
         status = "okay";
-        /* Se houver pino RESET ligado ao OLED, descomente e ajuste:
+        /* Se houver RESET do OLED:
          * reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
          */
     };
 };
 
-/* Encoders EC11 – EXEMPLO DE PINOS (ajuste para o seu PCB) */
+/* Encoders EC11 – EXEMPLO DE PINOS (ajuste p/ seu PCB) */
 &gpio0 {
-    /* >>> CRIA labels que o keymap referencia com &encoder_left / &encoder_right <<< */
+    /* Labels usados no keymap: &encoder_left / &encoder_right */
     encoder_left: encoder_left {
         compatible = "alps,ec11";
         a-gpios = <&gpio0 10 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         b-gpios = <&gpio0 11 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         steps = <4>;
-        status = "disabled"; /* troque para "okay" quando acertar os pinos reais */
+        status = "disabled";
     };
 
     encoder_right: encoder_right {
