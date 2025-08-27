@@ -1,13 +1,18 @@
-// config/boards/shields/draculad/draculad_right.overlay
-
 / {
     chosen {
         zephyr,display = &oled_right;
     };
+
+    /* Aliases para compatibilidade do keymap em ambos os lados */
+    aliases {
+        encoder_right = &encoder_right;
+        encoder_right_2 = &encoder_right_2; /* se não usar 2º encoder, pode apontar pro right também */
+        encoder_left = &encoder_right;      /* alias: no right, left aponta pro right */
+    };
 };
 
-/* Mesmo barramento do left para simplificar (ajuste se for diferente). */
-&i2c1 {
+/* OLED em I2C0 (ajuste para &i2c1 se necessário) */
+&i2c0 {
     status = "okay";
 
     oled_right: ssd1306@3c {
@@ -17,44 +22,32 @@
         height = <32>;
         segment-offset = <0>;
         page-offset = <0>;
+        status = "okay";
         /* Se tiver pino RESET ligado, descomente e ajuste:
          * reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
          */
     };
+};
 
-/ {
-    /* Encoder 1 do lado DIREITO */
+/* Encoders do lado DIREITO (ajuste pinos conforme seu PCB) */
+&pro_micro {
     encoder_right: encoder_right {
         compatible = "alps,ec11";
-        a-gpios = <&pro_micro 9  GPIO_ACTIVE_LOW>;   /* D9  — ajuste */
-        b-gpios = <&pro_micro 10 GPIO_ACTIVE_LOW>;   /* D10 — ajuste */
+        a-gpios = <&pro_micro 9  GPIO_ACTIVE_LOW>;   /* D9  - ajuste */
+        b-gpios = <&pro_micro 10 GPIO_ACTIVE_LOW>;   /* D10 - ajuste */
         steps = <4>;
         resolution = <4>;
         status = "okay";
     };
 
-    /* Encoder 2 do lado DIREITO (remova se não existir) */
+    /* Remova este bloco se você NÃO tem o segundo encoder */
     encoder_right_2: encoder_right_2 {
         compatible = "alps,ec11";
-        a-gpios = <&pro_micro 14 GPIO_ACTIVE_LOW>;   /* D14 — ajuste */
-        b-gpios = <&pro_micro 15 GPIO_ACTIVE_LOW>;   /* D15 — ajuste */
+        a-gpios = <&pro_micro 14 GPIO_ACTIVE_LOW>;   /* D14 - ajuste */
+        b-gpios = <&pro_micro 15 GPIO_ACTIVE_LOW>;   /* D15 - ajuste */
         steps = <4>;
         resolution = <4>;
         status = "okay";
     };
-
-    /* (Opcional) Botões dos encoders à direita */
-    encoder_right_btns: encoder_right_btns {
-        compatible = "gpio-keys";
-        right_sw1: right_sw1 {
-           gpios = <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-           label = "ENC_R1_BTN";
-         };
-        right_sw2: right_sw2 {
-            gpios = <&pro_micro 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-            label = "ENC_R2_BTN";
-        };
-     };
 };
 
-};
