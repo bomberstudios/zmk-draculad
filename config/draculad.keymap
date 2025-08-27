@@ -21,7 +21,7 @@
     ignore-modifiers;
 };
 
- / {
+/ {
     behaviors {
         /* Quick Tap (tap-release-hold) */
         qt: quick_tap {
@@ -38,22 +38,26 @@
         enc_l_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_L_KP";
-            bindings = <&kp C_VOL_UP>, <&kp C_VOL_DOWN>; /* CW, CCW */
+            /* ATENÇÃO: aqui é C_VOL_DN (DN), não C_VOL_DOWN */
+            bindings = <&kp C_VOL_UP>, <&kp C_VOL_DN>; /* CW, CCW */
         };
 
         enc_r_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R_KP";
+            /* setas simples para evitar macros duvidosas */
             bindings = <&kp UP>, <&kp DOWN>;
         };
 
-        /* Se você tiver um 2º encoder no lado direito, pode usar este */
+        /* Opcional: segundo encoder no lado direito */
         enc_r2_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R2_KP";
             bindings = <&kp TAB>, <&kp LS(TAB)>;
         };
     };
+
+
 
     macros {
         /* solta todos modificadores */
@@ -155,6 +159,9 @@
   &kp Z  &kp X  &kp C  &kp V  &kp B               &kp N      &kp M  &kp COMMA  &kp DOT  &kp SEMICOLON
                        &mo 2  &qt LSHIFT SPACE    &kp SPACE  &sl 1
             >;
+sensors = <&encoder_left>, <&encoder_right>;
+sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
+
         };
 
         // Numbers and high frequency symbols
