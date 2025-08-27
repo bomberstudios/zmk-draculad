@@ -1,21 +1,24 @@
-#include "draculad.dtsi"
+// config/boards/shields/draculad/draculad_right.overlay
 
-&default_transform {
-    col-offset = <5>;
+/ {
+    chosen {
+        zephyr,display = &oled_right;
+    };
 };
 
-&kscan0 {
-    col-gpios = <&pro_micro_d 15 GPIO_ACTIVE_HIGH>,
-                <&pro_micro_a 0 GPIO_ACTIVE_HIGH>,
-                <&pro_micro_a 1 GPIO_ACTIVE_HIGH>,
-                <&pro_micro_a 2 GPIO_ACTIVE_HIGH>,
-                <&pro_micro_a 3 GPIO_ACTIVE_HIGH>;
-};
-
-&right_encoder {
+/* Mesmo barramento do left para simplificar (ajuste se for diferente). */
+&i2c1 {
     status = "okay";
-};
 
-&right_encoder2 {
-    status = "okay";
+    oled_right: ssd1306@3c {
+        compatible = "solomon,ssd1306fb-i2c";
+        reg = <0x3c>;
+        width = <128>;
+        height = <32>;
+        segment-offset = <0>;
+        page-offset = <0>;
+        /* Se tiver pino RESET ligado, descomente e ajuste:
+         * reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
+         */
+    };
 };
