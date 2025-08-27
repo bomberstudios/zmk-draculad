@@ -1,14 +1,18 @@
-// config/boards/shields/draculad/draculad_left.overlay
-
 / {
     chosen {
         zephyr,display = &oled_left;
     };
+
+    /* Aliases para compatibilidade do keymap em ambos os lados */
+    aliases {
+        encoder_left = &encoder_left;
+        encoder_right = &encoder_left;     /* alias: no left, right aponta pro left */
+        encoder_right_2 = &encoder_left;   /* alias opcional, se o keymap listar */
+    };
 };
 
-/* Assumindo que o barramento I2C usado para o OLED é &i2c1.
- * Se o seu estiver em &i2c0, mude aqui e no overlay do right. */
-&i2c1 {
+/* OLED em I2C0 (ajuste para &i2c1 se for o caso do seu hardware) */
+&i2c0 {
     status = "okay";
 
     oled_left: ssd1306@3c {
@@ -18,28 +22,21 @@
         height = <32>;
         segment-offset = <0>;
         page-offset = <0>;
+        status = "okay";
         /* Se tiver pino RESET ligado, descomente e ajuste:
          * reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
          */
     };
- /* Encoder do lado ESQUERDO (ajuste pinos se necessário) */
+};
+
+/* Encoder do lado ESQUERDO (ajuste os pinos conforme seu PCB) */
+&pro_micro {
     encoder_left: encoder_left {
         compatible = "alps,ec11";
-        /* Pinos de exemplo no promicro_nrf52840 (footprint Pro Micro) */
-        a-gpios = <&pro_micro 9  GPIO_ACTIVE_LOW>;   /* D9  — ajuste conforme seu PCB */
-        b-gpios = <&pro_micro 10 GPIO_ACTIVE_LOW>;   /* D10 — ajuste conforme seu PCB */
-        /* Em versões novas "resolution" é deprecado; ainda coloco os dois para compat. */
+        a-gpios = <&pro_micro 9  GPIO_ACTIVE_LOW>;   /* D9  - ajuste */
+        b-gpios = <&pro_micro 10 GPIO_ACTIVE_LOW>;   /* D10 - ajuste */
         steps = <4>;
-        resolution = <4>;
+        resolution = <4>; /* compat versões antigas */
         status = "okay";
     };
-
-    /* (Opcional) Botão do encoder, se o teu tiver SW pressionável: */
-     encoder_left_btn: encoder_left_btn {
-        compatible = "gpio-keys";
-        left_sw: left_sw {
-           gpios = <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-         label = "ENC_L_BTN";
-        };
-     };
 };
