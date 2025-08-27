@@ -21,4 +21,40 @@
          * reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
          */
     };
+
+/ {
+    /* Encoder 1 do lado DIREITO */
+    encoder_right: encoder_right {
+        compatible = "alps,ec11";
+        a-gpios = <&pro_micro 9  GPIO_ACTIVE_LOW>;   /* D9  — ajuste */
+        b-gpios = <&pro_micro 10 GPIO_ACTIVE_LOW>;   /* D10 — ajuste */
+        steps = <4>;
+        resolution = <4>;
+        status = "okay";
+    };
+
+    /* Encoder 2 do lado DIREITO (remova se não existir) */
+    encoder_right_2: encoder_right_2 {
+        compatible = "alps,ec11";
+        a-gpios = <&pro_micro 14 GPIO_ACTIVE_LOW>;   /* D14 — ajuste */
+        b-gpios = <&pro_micro 15 GPIO_ACTIVE_LOW>;   /* D15 — ajuste */
+        steps = <4>;
+        resolution = <4>;
+        status = "okay";
+    };
+
+    /* (Opcional) Botões dos encoders à direita */
+    encoder_right_btns: encoder_right_btns {
+        compatible = "gpio-keys";
+        right_sw1: right_sw1 {
+           gpios = <&pro_micro 16 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+           label = "ENC_R1_BTN";
+         };
+        right_sw2: right_sw2 {
+            gpios = <&pro_micro 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            label = "ENC_R2_BTN";
+        };
+     };
+};
+
 };
