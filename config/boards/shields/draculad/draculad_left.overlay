@@ -2,15 +2,9 @@
     chosen {
         zephyr,display = &oled_left;
     };
-
-    /* Aliases que o keymap usa */
-    aliases {
-        encoder_left = &enc_l;
-        encoder_right = &enc_r;
-    };
 };
 
-/* OLED em I2C0 (ajuste para &i2c1 se o seu hardware usar I2C1) */
+/* OLED em I2C0 (troque para &i2c1 se o seu hardware usar I2C1) */
 &i2c0 {
     status = "okay";
 
@@ -30,16 +24,16 @@
 
 /* Encoders EC11 – EXEMPLO DE PINOS (ajuste para o seu PCB) */
 &gpio0 {
-    enc_l: enc_l {
+    /* >>> CRIA labels que o keymap referencia com &encoder_left / &encoder_right <<< */
+    encoder_left: encoder_left {
         compatible = "alps,ec11";
-        /* Sinais A/B com pull-up e active-low. AJUSTE os pinos! */
         a-gpios = <&gpio0 10 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         b-gpios = <&gpio0 11 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         steps = <4>;
-        status = "disabled";
+        status = "disabled"; /* troque para "okay" quando acertar os pinos reais */
     };
 
-    enc_r: enc_r {
+    encoder_right: encoder_right {
         compatible = "alps,ec11";
         a-gpios = <&gpio0 12 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         b-gpios = <&gpio0 13 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
