@@ -3,14 +3,14 @@
         zephyr,display = &oled_right;
     };
 
-    /* Aliases para compatibilidade do keymap em ambos os lados */
+    /* Aliases que o keymap usa */
     aliases {
-        encoder_left = &enc_l;   /* troque pelo label real do seu encoder esquerdo */
-        encoder_right = &enc_r;  /* troque pelo label real do seu encoder direito */
+        encoder_left = &enc_l;
+        encoder_right = &enc_r;
     };
 };
 
-/* OLED em I2C0 (ajuste para &i2c1 se necessário) */
+/* OLED em I2C0 (ajuste para &i2c1 se o seu hardware usar I2C1) */
 &i2c0 {
     status = "okay";
 
@@ -22,31 +22,30 @@
         segment-offset = <0>;
         page-offset = <0>;
         status = "okay";
-        /* Se tiver pino RESET ligado, descomente e ajuste:
+        /* Se houver pino RESET ligado ao OLED, descomente e ajuste:
          * reset-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
          */
     };
 };
 
-/* Encoders do lado DIREITO (ajuste pinos conforme seu PCB) */
-&pro_micro {
-    encoder_right: encoder_right {
+/* Encoders EC11 – EXEMPLO DE PINOS (ajuste para o seu PCB) */
+&gpio0 {
+    enc_l: enc_l {
         compatible = "alps,ec11";
-        a-gpios = <&pro_micro 9  GPIO_ACTIVE_LOW>;   /* D9  - ajuste */
-        b-gpios = <&pro_micro 10 GPIO_ACTIVE_LOW>;   /* D10 - ajuste */
+        /* Sinais A/B com pull-up e active-low. AJUSTE os pinos! */
+        a-gpios = <&gpio0 6 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+        b-gpios = <&gpio0 7 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         steps = <4>;
-        resolution = <4>;
-        status = "okay";
+        status = "disabled";
     };
 
-    /* Remova este bloco se você NÃO tem o segundo encoder */
-    encoder_right_2: encoder_right_2 {
+    enc_r: enc_r {
         compatible = "alps,ec11";
-        a-gpios = <&pro_micro 14 GPIO_ACTIVE_LOW>;   /* D14 - ajuste */
-        b-gpios = <&pro_micro 15 GPIO_ACTIVE_LOW>;   /* D15 - ajuste */
+        a-gpios = <&gpio0 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+        b-gpios = <&gpio0 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
         steps = <4>;
-        resolution = <4>;
-        status = "okay";
+        status = "disabled";
     };
 };
+
 
