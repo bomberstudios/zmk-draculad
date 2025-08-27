@@ -35,27 +35,28 @@
         };
 
         /* ===== Encoders: behaviors SEM 'sensor =' ===== */
-        enc_l_kp: behavior_sensor_rotate_key_press {
+        enc_l_kp: behavior_sensor_rotate_key_press_0 {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_L_KP";
-            /* ATENÇÃO: aqui é C_VOL_DN (DN), não C_VOL_DOWN */
+            /* ATENÇÃO: é C_VOL_DN (DN), não C_VOL_DOWN */
             bindings = <&kp C_VOL_UP>, <&kp C_VOL_DN>; /* CW, CCW */
         };
 
-        enc_r_kp: behavior_sensor_rotate_key_press {
+        enc_r_kp: behavior_sensor_rotate_key_press_1 {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R_KP";
-            /* setas simples para evitar macros duvidosas */
             bindings = <&kp UP>, <&kp DOWN>;
         };
 
         /* Opcional: segundo encoder no lado direito */
-        enc_r2_kp: behavior_sensor_rotate_key_press {
+        enc_r2_kp: behavior_sensor_rotate_key_press_2 {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R2_KP";
             bindings = <&kp TAB>, <&kp LS(TAB)>;
         };
     };
+};
+
 
 
 
