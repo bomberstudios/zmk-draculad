@@ -1,6 +1,38 @@
----
-include:
-  - board: bluemicro840_v1
-    shield: draculad_left
-  - board: bluemicro840_v1
-    shield: draculad_right
+# .github/workflows/build.yaml
+name: ZMK Firmware
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:3.5
+    strategy:
+      matrix:
+        include:
+          - board: bluemicro840_v1
+            shield: draculad_left
+            artifact: draculad_left-bluemicro840_v1-zmk
+          - board: bluemicro840_v1
+            shield: draculad_right
+            artifact: draculad_right-bluemicro840_v1-zmk
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.shield }} - ${{ matrix.board }}
+        env:
+          ZMK_CONFIG: ${{ github.workspace }}/config
+        run: |
+          west init -l zmk/app
+          west update
+          west build -s zmk/app -d /tmp/build \
+            -b ${{ matrix.board }} \
+            -- -DZMK_CONFIG=$ZMK_CONFIG -DSHIELD=${{ matrix.shield }}
+      - name: Archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: /tmp/build/zephyr/*.uf2,/tmp/build/zephyr/*.hex,/tmp/build/zephyr/*.bin
