@@ -22,8 +22,8 @@
 };
 
  / {
-    behaviors {
-        /* Quick Tap (tap-release-hold) */
+     behaviors {
+        /* Quick Tap */
         qt: quick_tap {
             compatible = "zmk,behavior-hold-tap";
             label = "QUICK_TAP";
@@ -34,7 +34,7 @@
             bindings = <&kp>, <&kp>;
         };
 
-        /* ===== Encoders: crie behaviors SEM 'sensor =' ===== */
+        /* ===== Encoders: sem 'sensor =' aqui ===== */
         enc_l_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_L_KP";
@@ -47,12 +47,14 @@
             bindings = <&kp PG_UP>, <&kp PG_DN>;
         };
 
+        /* Se você realmente tem o segundo encoder no lado direito, mantenha; senão remova este bloco. */
         enc_r2_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R2_KP";
             bindings = <&kp C_TAB>, <&kp LS(C_TAB)>;
         };
     };
+
 
     macros {
         /* às vezes um modificador fica “travado”; este macro solta tudo */
