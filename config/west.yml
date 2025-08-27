@@ -1,3 +1,4 @@
+# config/west.yml
 manifest:
   remotes:
     - name: zmkfirmware
