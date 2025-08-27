@@ -22,8 +22,8 @@
 };
 
  / {
-     behaviors {
-        /* Quick Tap */
+    behaviors {
+        /* Quick Tap (tap-release-hold) */
         qt: quick_tap {
             compatible = "zmk,behavior-hold-tap";
             label = "QUICK_TAP";
@@ -34,7 +34,7 @@
             bindings = <&kp>, <&kp>;
         };
 
-        /* ===== Encoders: sem 'sensor =' aqui ===== */
+        /* ===== Encoders: behaviors SEM 'sensor =' ===== */
         enc_l_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_L_KP";
@@ -47,7 +47,6 @@
             bindings = <&kp PG_UP>, <&kp PG_DN>;
         };
 
-        /* Se você realmente tem o segundo encoder no lado direito, mantenha; senão remova este bloco. */
         enc_r2_kp: behavior_sensor_rotate_key_press {
             compatible = "zmk,behavior-sensor-rotate-key-press";
             label = "ENC_R2_KP";
@@ -55,9 +54,8 @@
         };
     };
 
-
     macros {
-        /* às vezes um modificador fica “travado”; este macro solta tudo */
+        /* solta todos modificadores */
         unstick: unstick {
             label = "ZM_unstick";
             compatible = "zmk,behavior-macro";
@@ -104,51 +102,31 @@
     combos {
         compatible = "zmk,combos";
 
-        combo_accent {
-            timeout-ms = <200>;
-            key-positions = <33 31>;
-            bindings = <&mo 0>;
-        };
+        combo_accent   { timeout-ms = <200>; key-positions = <33 31>; bindings = <&mo 0>; };
+        combo_sym2     { timeout-ms = <200>; key-positions = <33 34>; bindings = <&mo 4>; };
+        combo_settings { timeout-ms = <200>; key-positions = <30 31>; bindings = <&mo 5>; };
 
-        combo_sym2 {
-            timeout-ms = <200>;
-            key-positions = <33 34>;
-            bindings = <&mo 4>;
-        };
-
-        combo_settings {
-            timeout-ms = <200>;
-            key-positions = <30 31>;
-            bindings = <&mo 5>;
-        };
-
-        Backspace { bindings = <&kp BACKSPACE>; key-positions = <14 13>; };
-        Tab       { bindings = <&kp TAB>;       key-positions = <4 3>;   };
-        Esc       { bindings = <&kp ESCAPE>;    key-positions = <0 1>;   };
+        Backspace   { bindings = <&kp BACKSPACE>;   key-positions = <14 13>; };
+        Tab         { bindings = <&kp TAB>;         key-positions = <4 3>;   };
+        Esc         { bindings = <&kp ESCAPE>;      key-positions = <0 1>;   };
 
         Ctrl_stiky   { bindings = <&sk LEFT_CONTROL>; key-positions = <20 21>; };
         Shift_sticky { bindings = <&sk LEFT_SHIFT>;   key-positions = <10 11>; };
 
         Play_Pause { bindings = <&kp C_PLAY_PAUSE>; key-positions = <2 3>; };
 
-        Enter  { bindings = <&kp RETURN>; key-positions = <23 22 24>; };
-        Enter2 { bindings = <&kp RETURN>; key-positions = <27 28 29>; };
+        Enter   { bindings = <&kp RETURN>; key-positions = <23 22 24>; };
+        Enter2  { bindings = <&kp RETURN>; key-positions = <27 28 29>; };
 
-        Linguagem { bindings = <&kp LG(SPACE)>; key-positions = <33 34 35 36>; };
-
+        Linguagem  { bindings = <&kp LG(SPACE)>; key-positions = <33 34 35 36>; };
         backspace2 { bindings = <&kp BACKSPACE>; key-positions = <15 16>; };
 
         ControlAlt { bindings = <&crtlAlt>; key-positions = <20 10 0>; };
-
-        PrintScreem { bindings = <&kp PRINTSCREEN>; key-positions = <0 4>; };
-
+        PrintScreem{ bindings = <&kp PRINTSCREEN>; key-positions = <0 4>; };
         FormatarVS { bindings = <&kp LA(LS(F))>; key-positions = <20 24>; };
-
-        Terminal { bindings = <&kp LC(GRAVE)>; key-positions = <14 20>; };
-
-        CtrlB { bindings = <&kp LC(B)>; key-positions = <20 4>; };
-
-        Comment { bindings = <&kp LC(SLASH)>; key-positions = <10 14>; };
+        Terminal   { bindings = <&kp LC(GRAVE)>; key-positions = <14 20>; };
+        CtrlB      { bindings = <&kp LC(B)>;     key-positions = <20 4>;  };
+        Comment    { bindings = <&kp LC(SLASH)>; key-positions = <10 14>; };
     };
 
     /*
@@ -165,7 +143,7 @@
     keymap {
         compatible = "zmk,keymap";
 
-        /* ========== BASE ========== */
+        /* ===== BASE ===== */
         default_layer {
             label = "Base";
             bindings = <
@@ -175,12 +153,12 @@
                 &kp NUMBER_5  &mo 2  &qt LSHIFT SPACE               &kp SPACE &sl 1 &kp NUMBER_6
             >;
 
-            /* LEFT BUILD: só o encoder_left existe */
-            sensors = <&encoder_left>;
-            sensor-bindings = <&enc_l_kp>;
+            /* funciona para os dois halves graças aos aliases nos overlays */
+            sensors = <&encoder_left>, <&encoder_right>;
+            sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
 
-        /* ========== SYM ========== */
+        /* ===== SYM ===== */
         sym_layer {
             label = "Sym.";
             bindings = <
@@ -193,11 +171,11 @@
                              &none            &mo 3              &mo 4         &trans          &trans        &none
             >;
 
-            sensors = <&encoder_left>;
-            sensor-bindings = <&enc_l_kp>;
+            sensors = <&encoder_left>, <&encoder_right>;
+            sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
 
-        /* ========== EXT ========== */
+        /* ===== EXT ===== */
         ext_layer {
             label = "Mods";
             bindings = <
@@ -207,11 +185,11 @@
                                &none       &trans       &kp LCTRL     &kp ENTER     &mo 3         &none
             >;
 
-            sensors = <&encoder_left>;
-            sensor-bindings = <&enc_l_kp>;
+            sensors = <&encoder_left>, <&encoder_right>;
+            sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
 
-        /* ========== FNC ========== */
+        /* ===== FNC ===== */
         fnc_layer {
             label = "FRow";
             bindings = <
@@ -221,11 +199,11 @@
                           &none      &none     &none         &none           &none    &none
             >;
 
-            sensors = <&encoder_left>;
-            sensor-bindings = <&enc_l_kp>;
+            sensors = <&encoder_left>, <&encoder_right>;
+            sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
 
-        /* ========== SYM2 ========== */
+        /* ===== SYM2 ===== */
         symbols_2_layer {
             label = "Sym.2";
             bindings = <
@@ -238,11 +216,11 @@
                                         &none          &none      &none         &none           &none  &none
             >;
 
-            sensors = <&encoder_left>;
-            sensor-bindings = <&enc_l_kp>;
+            sensors = <&encoder_left>, <&encoder_right>;
+            sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
 
-        /* ========== SETTINGS/ACCENT ========== */
+        /* ===== SETTINGS ===== */
         settings_layer {
             label = "Sett.";
             bindings = <
@@ -252,9 +230,10 @@
                            &none       &none         &none         &none           &none         &none
             >;
 
-            sensors = <&encoder_left>;
-            sensor-bindings = <&enc_l_kp>;
+            sensors = <&encoder_left>, <&encoder_right>;
+            sensor-bindings = <&enc_l_kp>, <&enc_r_kp>;
         };
     };
 };
+
 
