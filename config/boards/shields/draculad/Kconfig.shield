@@ -1,11 +1,7 @@
+# Copyright (c) 2021 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-menu "DracuLad Shield"
-
 config SHIELD_DRACULAD_LEFT
-    bool "DracuLad (left half)"
-
+    def_bool $(shields_list_contains,draculad_left)
 config SHIELD_DRACULAD_RIGHT
-    bool "DracuLad (right half)"
-
-endmenu
+    def_bool $(shields_list_contains,draculad_right)
