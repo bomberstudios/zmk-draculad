@@ -1,7 +1,11 @@
-name: DracuLad
-type: shield
-url: https://github.com/zmkfirmware/zmk
-description: Split DracuLad shield (left/right variants)
-variants:
-  - left
-  - right
+# SPDX-License-Identifier: MIT
+
+menu "DracuLad Shield"
+
+config SHIELD_DRACULAD_LEFT
+    bool "DracuLad (left half)"
+
+config SHIELD_DRACULAD_RIGHT
+    bool "DracuLad (right half)"
+
+endmenu
