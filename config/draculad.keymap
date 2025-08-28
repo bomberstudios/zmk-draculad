@@ -3,8 +3,8 @@
         compatible = "zmk,keymap";
 
         default_layer {
+            label = "Base";
             bindings = <>;
         };
     };
 };
-
